@@ -1,28 +1,23 @@
 package co.edu.unisabana.group1;
 
-import co.edu.unisabana.group1.builder.CarCreator;
-import co.edu.unisabana.group1.director.Director;
-import co.edu.unisabana.group1.model.Car;
+import  co.edu.unisabana.group1.abstraction.*;
+import  co.edu.unisabana.group1.implementation.*;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     public static void main(String[] args) {
 
-        Director director = new Director();
-        CarCreator carCreator = new CarCreator();
+    Notification notificacion1 = new Alert(new Desktop());
+    notificacion1.send("Alerta de seguridad", "Se ha detectado una actividad inusual en su cuenta.");
 
-        director.constructBasicCar(carCreator);
-        Car basicCar = carCreator.getResultCar();
-        System.out.println("Se creo el siguiente carro basico: " + basicCar);
+    Notification notificacion2 = new Warning(new Mobile());
+    notificacion2.send("Advertencia de almacenamiento", "Su dispositivo se esta quedando sin espacio de almacenamiento.");
 
-        director.constructSportsCar(carCreator);
-        Car sportsCar = carCreator.getResultCar();
-        System.out.println("Se creo el siguiente carro deportivo: " + sportsCar);
+    Notification notification3 = new Message(new Web());
+    notification3.send("Mensaje de bienvenida", "Bienvenido a nuestra plataforma en linea!");
 
-        director.constructFamilyCar(carCreator);
-        Car familyCar = carCreator.getResultCar();
-        System.out.println("Se creo el siguiente carro familiar: " + familyCar);
+    Notification notification4 = new Confirmation(new Mobile());
+    notification4.send("Confirmacion de pedido", "Su pedido ha sido confirmado y se esta procesando.");
 
     }
 }
